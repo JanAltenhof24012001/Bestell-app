@@ -1,0 +1,26 @@
+.restaurant-image {
+    background-image: url(/assets/meal-5589925_1920.jpg);
+    height: 300px;
+    width: 100%;
+    background-size: cover;
+    background-position: center;
+}
+
+.category-images {
+    height: 150px;
+    width: 100%;
+    background-size: cover;
+    background-position: center;
+}
+
+.pizza-image {
+    background-image: url(/assets/pizza-3000273_1920.jpg);
+}
+
+.pasta-image {
+    background-image: url(/assets/pasta-3547078_1920.jpg);
+}
+
+.sushi-image {
+    background-image: url(/assets/sushi-5002639_1920.jpg);
+}

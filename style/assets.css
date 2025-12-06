@@ -1,0 +1,13 @@
+
+
+.dish-infos {
+    padding-left: 20px;
+}
+
+.dish-box {
+    display: flex;
+    justify-content: space-between;
+    border-width: 1px;
+    border-color: orange;
+    border-style: solid;
+}

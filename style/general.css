@@ -1,0 +1,18 @@
+body {
+    margin: 0;
+}
+
+header {
+    height: 112px;
+    background-color: orange;
+}
+
+main {
+    display: flex;
+    
+}
+
+.my-dishes {
+    width: 70%;
+}
+
