@@ -1,0 +1,64 @@
+
+
+
+
+.rating {
+    color: orange;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    background-color: #F7F6F1;
+    gap: 10px;
+}
+
+.my-dishes {
+    width: 70%;
+}
+
+.dish-infos {
+    padding-left: 20px;
+    flex: 1;
+}
+
+.dish-box {
+    display: flex;
+    justify-content: space-between;
+    border-width: 1px;
+    border-color: #ebebebf8;
+    border-style: solid;
+    margin: 10px 0;
+}
+
+
+
+@media(max-width: 768px) {
+    .main-content-limit {
+        display: block;
+        width: 100%;
+    }
+
+    .my-dishes {
+        width: 100%;
+    }
+
+    .navigation {
+        gap: 5px;
+    }
+
+    .title {
+        padding: 30px 0 0 0;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+

@@ -8,55 +8,89 @@
     <link rel="stylesheet" href="./style/basket.css">
     <link rel="stylesheet" href="./style/general.css">
     <link rel="stylesheet" href="./style/img.css">
+    <link rel="stylesheet" href="./style/font.css">
+    <link rel="stylesheet" href="./style/style.css">
 </head>
-<body>
+<body onload="init()">
     <header>
-
+        <div class="header-content-limit">
+            <img class="logo" src="./assets/Bestell App- Logo.svg" alt="Bestell-app Logo">
+        </div>
     </header>
     <main>
-        <section class="my-dishes">
-            <div class="restaurant-image"></div>
-            <h1>Paradise Noodles</h1>
-            <p>Bewertung (4,2 von 5 Sternen)</p>
-            <nav>
-                <img src="" alt="">
-                <a href="">Pizza</a>
-                <a href="">Pasta</a>
-                <a href="">Sushi</a>
-            </nav>
-            <div class="category-images pizza-image"></div>
-            <h2>Pizza</h2>
-            <aside class="dish-container" id="pizza_dishes">
-                <div class="dish-box">
-                    <div class="dish-infos">
-                        <h3>name</h3>
-                        <p>description</p>
-                        <p>preis</p>
+        <div class="main-content-limit">
+            <section class="my-dishes">
+                <div class="restaurant-image" role="img">
+                    <img class="overlay-logo" src="./assets/chinese-lanterns-7591296_640.jpg" alt="Restaurant image">
+                </div>
+                <h1 class="title">Paradise Noodles</h1>
+                <p class="rating">Bewertung (4,2 von 5 Sternen)</p>
+                <nav class="navigation">
+                    <img src="./assets/send_50dp_E3E3E3_FILL0_wght400_GRAD0_opsz48.svg" alt="Arrow to the right">
+                    <p>Hauptgerichte</p>
+                    <a class="navigation-link" href="#pizza">Pizza</a>
+                    <a class="navigation-link" href="#pasta">Pasta</a>
+                    <a class="navigation-link" href="#sushi">Sushi</a>
+                </nav>
+                <div class="category-images pizza-image" role="img"></div>
+                <h2 class="category-titles" id="pizza">Pizza</h2>
+                <aside class="dish-container" id="pizza_dishes">
+                
+                </aside>
+                <div class="category-images pasta-image" role="img"></div>
+                <h2 class="category-titles" id="pasta">Pasta</h2>
+                <aside class="dish-container" id="pasta_dishes">
+
+                </aside>
+                <div class="category-images sushi-image" role="img"></div>
+                <h2 class="category-titles" id="sushi">Sushi</h2>
+                <aside class="dish-container" id="sushi_dishes">
+
+                </aside>
+
+            </section>
+            <section class="basket-wrapper">
+                <div class="my-basket">
+                    <h2 class="basket-headline">Shopping basket</h2>
+                    <div class="basket-items" id="basket_items">
+                        <p class="empty-basket-message">Choose an Item from the Menu to put in your Shopping Basket</p>
                     </div>
-                    <div>
-                        <button>+</button>
+                    <div class="finish-order" id="finish_order">
+
                     </div>
                 </div>
-            </aside>
-            <div class="category-images pasta-image"></div>
-            <h2>Pasta</h2>
-            <aside id="pasta_dishes">
+                <dialog id="confirm_dialog">
+                    <div class="dialog-close-position">
+                        <button class="close-dialog" onclick="closeConfirmationDialog()" aria-controls="confirm_dialog">X</button>
+                    </div>
+                    <h2>Your Order has been confirmed!</h2>
+                    <p>the arrival date of your order is approximitley never</p>
+                    <p>Thank you for ordering at Paradise Noodles!</p>
+                </dialog>
+            </section>
+            <div class="responsive-basket-button-positioning">
+                <button class="responsive-basket-button" onclick="openResponsiveBasket()" aria-haspopup="dialog" aria-controls="basket_dialog">Shopping Basket</button>
+                <dialog id="basket_dialog">
+                    <div class="dialog-close-position">
+                        <button class="close-dialog" onclick="closeBasketDialog()">X</button>
+                    </div>
+                    <div class="my-responsive-basket">
+                        <h2 class="basket-headline">Shopping basket</h2>
+                        <div class="basket-items" id="responsive_basket_items">
+                            <p class="empty-basket-message">Choose an Item from the Menu to put in your Shopping Basket</p>
+                        </div>
+                        <div class="finish-order" id="responsive_finish_order">
 
-            </aside>
-            <div class="category-images sushi-image"></div>
-            <h2>Sushi</h2>
-            <aside id="sushi_dishes">
-
-            </aside>
-
-        </section>
-        <section class="my-basket">
-            <h2>Shopping Cart</h2>
-        </section>
-
+                        </div>
+                    </div>
+                </dialog>
+            </div>
+        </div>
     </main>
     <footer>
-
+        <div class="footer-content-limit">
+            <p>© 2025 Jan Altenhof</p>
+        </div>
     </footer>
     
 </body>

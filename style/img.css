@@ -1,26 +1,42 @@
+.logo {
+    height: 100px;
+    padding: 0 0 0 20px;
+}
+
 .restaurant-image {
-    background-image: url(/assets/meal-5589925_1920.jpg);
+    background-image: url(../assets/meal-5589925_1920.jpg);
     height: 300px;
     width: 100%;
     background-size: cover;
     background-position: center;
+    position: relative;
 }
 
 .category-images {
+    margin: 0 20px;
     height: 150px;
-    width: 100%;
     background-size: cover;
     background-position: center;
 }
 
 .pizza-image {
-    background-image: url(/assets/pizza-3000273_1920.jpg);
+    background-image: url(../assets/pizza-3000273_1920.jpg);
 }
 
 .pasta-image {
-    background-image: url(/assets/pasta-3547078_1920.jpg);
+    background-image: url(../assets/pasta-3547078_1920.jpg);
 }
 
 .sushi-image {
-    background-image: url(/assets/sushi-5002639_1920.jpg);
+    background-image: url(../assets/sushi-5002639_1920.jpg);
+}
+
+.overlay-logo {
+  position: absolute;
+  bottom: 0;              
+  left: 50%;              
+  transform: translate(-50%, 50%); 
+  width: 100px;            
+  height: 100px;
+  border-radius: 50%;     
 }
