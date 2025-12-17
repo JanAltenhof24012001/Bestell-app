@@ -35,17 +35,17 @@
                 </nav>
                 <div class="category-images pizza-image" role="img"></div>
                 <h2 class="category-titles" id="pizza">Pizza</h2>
-                <aside class="dish-container" id="pizza_dishes">
+                <aside class="dish-container" id="pizza_dishes" aria-labelledby="pizza">
                 
                 </aside>
                 <div class="category-images pasta-image" role="img"></div>
                 <h2 class="category-titles" id="pasta">Pasta</h2>
-                <aside class="dish-container" id="pasta_dishes">
+                <aside class="dish-container" id="pasta_dishes" aria-labelledby="pasta">
 
                 </aside>
                 <div class="category-images sushi-image" role="img"></div>
                 <h2 class="category-titles" id="sushi">Sushi</h2>
-                <aside class="dish-container" id="sushi_dishes">
+                <aside class="dish-container" id="sushi_dishes" aria-labelledby="sushi">
 
                 </aside>
 
@@ -70,8 +70,8 @@
                 </dialog>
             </section>
             <div class="responsive-basket-button-positioning">
-                <button class="responsive-basket-button" onclick="openResponsiveBasket()" aria-haspopup="dialog" aria-controls="basket_dialog">Shopping Basket</button>
-                <dialog id="basket_dialog">
+                <button id="responsive_basket_button" class="responsive-basket-button" onclick="openResponsiveBasket()" aria-haspopup="dialog" aria-controls="basket_dialog">Shopping Basket</button>
+                <dialog id="basket_dialog" class="basket-dialog">
                     <div class="dialog-close-position">
                         <button class="close-dialog" onclick="closeBasketDialog()">X</button>
                     </div>

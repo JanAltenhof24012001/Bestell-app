@@ -1,39 +1,13 @@
-function pizzaDishesTemplate(pizzaIndex) {
-    let priceWithComma = (MENU[0].Pizza[pizzaIndex].price.toString().replace(".",","))
+function dishesTemplate(foodCategoryIndex,foodCategoryNameIndex, FOOD_CATEGORY_NAME_REF) {
+    let priceWithComma = (MENU[foodCategoryIndex][FOOD_CATEGORY_NAME_REF[foodCategoryIndex]][foodCategoryNameIndex].price.toString().replace(".",","))
     
     return `<div class="dish-box">
                 <div class="dish-infos">
-                    <h3>${MENU[0].Pizza[pizzaIndex].name}</h3>
-                    <p>${MENU[0].Pizza[pizzaIndex].description}</p>
+                    <h3>${MENU[foodCategoryIndex][FOOD_CATEGORY_NAME_REF[foodCategoryIndex]][foodCategoryNameIndex].name}</h3>
+                    <p>${MENU[foodCategoryIndex][FOOD_CATEGORY_NAME_REF[foodCategoryIndex]][foodCategoryNameIndex].description}</p>
                     <p class="price">${priceWithComma}$</p>
                 </div>
-                <button class="menu-button" onclick ="putItemsToBasket(0, 'Pizza', ${pizzaIndex})" aria-label="Put Item into Basket" aria-labelledby="${MENU[0].Pizza[pizzaIndex].name}">+</button>
-            </div>`
-}
-
-function pastaDishesTemplate(pastaIndex) {
-    let priceWithComma = (MENU[1].Pasta[pastaIndex].price.toString().replace(".",","))
-    
-    return `<div class="dish-box">
-                <div class="dish-infos">
-                    <h3>${MENU[1].Pasta[pastaIndex].name}</h3>
-                    <p>${MENU[1].Pasta[pastaIndex].description}</p>
-                    <p class="price">${priceWithComma}$</p>
-                </div>
-                <button class="menu-button" onclick =" putItemsToBasket(1, 'Pasta', ${pastaIndex})" aria-label="Put Item into Basket" aria-labelledby="${MENU[1].Pasta[pastaIndex].name}">+</button>
-            </div>`
-}
-
-function sushiDishesTemplate(sushiIndex) {
-    let priceWithComma = (MENU[2].Sushi[sushiIndex].price.toString().replace(".",","))
-    
-    return `<div class="dish-box">
-                <div class="dish-infos">
-                    <h3>${MENU[2].Sushi[sushiIndex].name}</h3>
-                    <p>${MENU[2].Sushi[sushiIndex].description}</p>
-                    <p class="price">${priceWithComma}$</p>
-                </div>
-                <button class="menu-button" onclick ="putItemsToBasket(2, 'Sushi' ,${sushiIndex})" aria-label="Put Item into Basket" aria-labelledby="${MENU[2].Sushi[sushiIndex].name}">+</button>
+                <button class="menu-button" onclick ="putItemsToBasket(${foodCategoryIndex}, '${FOOD_CATEGORY_NAME_REF[foodCategoryIndex]}' ,${foodCategoryNameIndex})" aria-label="Put Item into Basket">+</button>
             </div>`
 }
 
@@ -47,7 +21,7 @@ function shoppingCartTemplate(basketIndex, foodCategory, foodCategoryName, index
                         <p>${BASKET[basketIndex].amountInBasket}x</p>
                         <button class="basket-amount-button"  onclick ="addAmountInBasket(${basketIndex}, ${foodCategory}, '${foodCategoryName}', ${index})" aria-label="increase amount to order">+</button>
                         <p>${priceWithComma}$</p>
-                        <button class="basket-amount-button" onclick="removeItemfromBasket(${basketIndex}, ${foodCategory}, '${foodCategoryName}', ${index})"><img class="basket-trash" src="../assets/delete_50dp_E3E3E3_FILL0_wght400_GRAD0_opsz48.svg" alt="trashcan" aria-label="remove item from basket"></button>
+                        <button class="basket-amount-button" onclick="removeItemfromBasket(${basketIndex}, ${foodCategory}, '${foodCategoryName}', ${index})"><img class="basket-trash" src="./assets/delete_50dp_E3E3E3_FILL0_wght400_GRAD0_opsz48.svg" alt="trashcan" aria-label="remove item from basket"></button>
                     </div>
             </div>`
 }
@@ -70,6 +44,10 @@ function accumilatedCostTemplate() {
                     <th class="cost-title">Total</th>
                     <th class="cost-amount">${(totalAmount())}$</th>
                 </tr>`
+}
+
+function responsiveBasketButtonTemplate(totalAmount) {
+    return `Shopping Basket ${totalAmount}$`;
 }
 
 function orderButtonTemplate() {

@@ -7,32 +7,16 @@ const BASKET_ITEMS_REF = document.getElementById('basket_items')
 const FINISH_ORDER_REF = document.getElementById('finish_order')
 const RESPONSIVE_BASKET_ITEMS_REF = document.getElementById('responsive_basket_items')
 const RESPONSIVE_FINISH_ORDER_REF = document.getElementById('responsive_finish_order')
+const RESPONSIVE_BASKET_BUTTON_REF = document.getElementById('responsive_basket_button')
 
-// renders each Menu Item
+//renders each Menu Item 
 function init() {
-    renderPizzaDishes();
-    renderPastaDishes();
-    renderSushiDishes();
-}
-
-// renders each Pizza Item
-function renderPizzaDishes() {
-    for (let pizzaIndex = 0; pizzaIndex < MENU[0].Pizza.length; pizzaIndex++) {
-        PIZZA_REF.innerHTML += pizzaDishesTemplate(pizzaIndex);
-    }
-}
-
-// renders each Pasta Item
-function renderPastaDishes() {
-    for (let pastaIndex = 0; pastaIndex < MENU[1].Pasta.length; pastaIndex++) {
-        PASTA_REF.innerHTML += pastaDishesTemplate(pastaIndex);
-    }
-}
-
-// renders each Sushi Item
-function renderSushiDishes() {
-    for (let sushiIndex = 0; sushiIndex < MENU[2].Sushi.length; sushiIndex++) {
-        SUSHI_REF.innerHTML += sushiDishesTemplate(sushiIndex);
+    let FOOD_CATEGORY_REF = [PIZZA_REF, PASTA_REF, SUSHI_REF]
+    let FOOD_CATEGORY_NAME_REF = ['Pizza', 'Pasta', 'Sushi']
+    for (let foodCategoryIndex = 0; foodCategoryIndex < MENU.length; foodCategoryIndex++) {
+        for (let foodCategoryNameIndex = 0; foodCategoryNameIndex < MENU[foodCategoryIndex][FOOD_CATEGORY_NAME_REF[foodCategoryIndex]].length; foodCategoryNameIndex++) {
+            FOOD_CATEGORY_REF[foodCategoryIndex].innerHTML += dishesTemplate(foodCategoryIndex,foodCategoryNameIndex, FOOD_CATEGORY_NAME_REF)
+        }
     }
 }
 
@@ -70,6 +54,7 @@ function renderBasketItems(foodCategory, foodCategoryName, index) {
     if (BASKET.length == 0) { // if no Item is in basket -> show empty basket message
         BASKET_ITEMS_REF.innerHTML += emptyBasketMessageTemplate();
         RESPONSIVE_BASKET_ITEMS_REF.innerHTML += emptyBasketMessageTemplate();
+        renderCostandOrderButton();
     }
     else { // if an Item is in the basket, instead show the item
     for (let basketIndex = 0; basketIndex < BASKET.length; basketIndex++) {
@@ -152,7 +137,17 @@ function totalAmount() {
          totalAmount = totalAmount + BASKET[i].price * BASKET[i].amountInBasket
         }
         totalAmount = totalAmount + 5
+        updateResponsiveBasketButton(totalAmount.toFixed(2).toString().replace(".",","))
         return totalAmount.toFixed(2).toString().replace(".",",")
+    }
+
+// adds the total amount to the responsive basket button
+function updateResponsiveBasketButton(totalAmount) {
+    RESPONSIVE_BASKET_BUTTON_REF.innerHTML = "";
+    RESPONSIVE_BASKET_BUTTON_REF.innerHTML = responsiveBasketButtonTemplate(totalAmount);
+    if (BASKET.length == 0) {
+        RESPONSIVE_BASKET_BUTTON_REF.innerText = 'Shopping Basket'
+    }
 }
 
 // opens the responsive Basket

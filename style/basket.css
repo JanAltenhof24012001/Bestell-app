@@ -8,7 +8,7 @@
 }
 
 .my-responsive-basket {
-    max-height: 60vh;
+    max-height: 80vh;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -92,6 +92,11 @@
 
 .responsive-basket-button:hover {
     background-color: rgb(0, 100, 255);
+}
+
+.basket-dialog {
+    height: 100%;
+    width: 100%;
 }
 
 @media(max-width: 768px) {
